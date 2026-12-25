@@ -168,3 +168,8 @@ impl ZellijSharedPlugin for State {
         print!("{}", render_line(self, rows, cols, slot_id, client_id));
     }
 }
+
+// This fixture is a WASM-only plugin; give the host target an empty main so that
+// `cargo check --workspace` succeeds without excluding this crate.
+#[cfg(not(target_family = "wasm"))]
+fn main() {}
