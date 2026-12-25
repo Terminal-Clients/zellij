@@ -71,7 +71,7 @@ objc2-foundation = "0.3"
 objc2-user-notifications = "0.3"
 
 [target.'cfg(any(target_os = "macos", windows))'.dependencies]
-fontdb = { version = "0.23", default-features = false, features = ["std", "fs", "memmap"] }
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap"] }
 
 [dev-dependencies]
 alacritty_terminal = { workspace = true }
