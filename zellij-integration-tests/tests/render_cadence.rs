@@ -62,7 +62,7 @@ fn an_alternate_screen_painted_in_chunks_is_fully_rendered() {
 
 #[test]
 fn a_redraw_split_across_pty_reads_is_never_shown_half_done() {
-    let (tap_tx, tap_rx) = crossbeam::channel::unbounded::<Vec<u8>>();
+    let (tap_tx, tap_rx) = crossbeam_channel::unbounded::<Vec<u8>>();
     let mut zellij = TestRunner::new(TERMINAL_SIZE)
         .with_stdout_tap(tap_tx)
         .with_host_terminal(HostTerminal::Basic)
@@ -121,7 +121,7 @@ fn a_typed_character_requests_the_render_of_its_echo_without_the_quiet_period() 
 #[test]
 fn a_redraw_arriving_after_the_echo_window_keeps_the_quiet_period_and_is_never_shown_half_done() {
     let _count_owner = own_immediate_render_count();
-    let (tap_tx, tap_rx) = crossbeam::channel::unbounded::<Vec<u8>>();
+    let (tap_tx, tap_rx) = crossbeam_channel::unbounded::<Vec<u8>>();
     let mut zellij = TestRunner::new(TERMINAL_SIZE)
         .with_stdout_tap(tap_tx)
         .with_host_terminal(HostTerminal::Basic)

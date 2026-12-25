@@ -145,7 +145,7 @@ fn choose_multi_with_nothing_ticked_prints_nothing_and_exits_zero() {
 #[test]
 fn choose_shows_slow_input_as_it_arrives() {
     let (mut zellij, terminal) = start_with_terminal();
-    let (stdin, stdin_receiver) = crossbeam::channel::unbounded();
+    let (stdin, stdin_receiver) = crossbeam_channel::unbounded();
     stdin.send(b"first-item\n".to_vec()).unwrap();
     let prompt = zellij.run_prompt(&["choose"], from(&terminal).with_stdin(stdin_receiver));
     zellij.wait_until("first item shown while still reading", |grid_snapshot| {
@@ -168,7 +168,7 @@ fn choose_shows_slow_input_as_it_arrives() {
 #[test]
 fn choose_can_be_answered_before_stdin_ends() {
     let (mut zellij, terminal) = start_with_terminal();
-    let (stdin, stdin_receiver) = crossbeam::channel::unbounded();
+    let (stdin, stdin_receiver) = crossbeam_channel::unbounded();
     stdin.send(b"early\n".to_vec()).unwrap();
     let prompt = zellij.run_prompt(&["choose"], from(&terminal).with_stdin(stdin_receiver));
     wait_for_prompt_showing(&zellij, "early");

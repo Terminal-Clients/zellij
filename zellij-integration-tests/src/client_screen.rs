@@ -21,7 +21,7 @@ struct ReceivedBytes {
 struct ReceivedBytesWithChangeSignal {
     received_bytes: Mutex<ReceivedBytes>,
     change_signal: Condvar,
-    stdout_tap: Mutex<Option<crossbeam::channel::Sender<Vec<u8>>>>,
+    stdout_tap: Mutex<Option<crossbeam_channel::Sender<Vec<u8>>>>,
     host_responder: Mutex<Option<HostResponder>>,
 }
 
@@ -49,7 +49,7 @@ const PROGRAM_STATUS_REPLY: &[u8] = b"\x1b]7501;?\x1b\\";
 
 struct HostResponder {
     host_terminal: HostTerminal,
-    stdin_tx: crossbeam::channel::Sender<Vec<u8>>,
+    stdin_tx: crossbeam_channel::Sender<Vec<u8>>,
     carry: Vec<u8>,
 }
 
@@ -141,7 +141,7 @@ impl ClientScreen {
     pub fn set_host_terminal(
         &self,
         host_terminal: HostTerminal,
-        stdin_tx: crossbeam::channel::Sender<Vec<u8>>,
+        stdin_tx: crossbeam_channel::Sender<Vec<u8>>,
     ) {
         *self.inner.host_responder.lock().unwrap() = Some(HostResponder {
             host_terminal,
@@ -150,7 +150,7 @@ impl ClientScreen {
         });
     }
 
-    pub fn set_stdout_tap(&self, sender: crossbeam::channel::Sender<Vec<u8>>) {
+    pub fn set_stdout_tap(&self, sender: crossbeam_channel::Sender<Vec<u8>>) {
         *self.inner.stdout_tap.lock().unwrap() = Some(sender);
     }
 

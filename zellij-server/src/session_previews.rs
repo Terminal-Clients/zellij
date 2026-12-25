@@ -94,7 +94,7 @@ pub fn current_session_preview(
     pane_id: Option<(u32, bool)>,
     anchor: Option<zellij_utils::data::PreviewAnchor>,
 ) -> SessionPreview {
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let sent = senders.send_to_screen(crate::screen::ScreenInstruction::GetSessionPreview {
         tab_index,
         pane_id,
@@ -120,7 +120,7 @@ pub fn answer_preview_request(
     anchor: Option<zellij_utils::data::PreviewAnchor>,
 ) -> Option<SessionPreview> {
     let senders = senders?;
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let sent = senders.send_to_screen(crate::screen::ScreenInstruction::GetSessionPreview {
         tab_index: tab_index.map(|t| t as usize),
         pane_id,

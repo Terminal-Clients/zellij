@@ -1,6 +1,6 @@
 use super::*;
 use crate::pane_mirror::MirrorOutgoing;
-use crossbeam::channel::{unbounded, Receiver};
+use crossbeam_channel::{unbounded, Receiver};
 
 fn size(cols: usize, rows: usize) -> Size {
     Size { cols, rows }

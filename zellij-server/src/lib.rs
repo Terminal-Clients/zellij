@@ -176,7 +176,7 @@ pub enum ServerInstruction {
     FailedToWriteConfigToDisk(ClientId, Option<PathBuf>), // Pathbuf - file we failed to write
     ReadConfig {
         client_id: ClientId,
-        response_channel: crossbeam::channel::Sender<ConfigSnapshot>,
+        response_channel: crossbeam_channel::Sender<ConfigSnapshot>,
     },
     RevertConfig {
         client_id: ClientId,
@@ -198,25 +198,25 @@ pub enum ServerInstruction {
     SaveKeybindsAsPreset {
         client_id: ClientId,
         new_name: String,
-        response_channel: crossbeam::channel::Sender<Result<String, String>>,
+        response_channel: crossbeam_channel::Sender<Result<String, String>>,
     },
     CopyKeybindPreset {
         client_id: ClientId,
         preset: String,
         new_name: String,
-        response_channel: crossbeam::channel::Sender<Result<String, String>>,
+        response_channel: crossbeam_channel::Sender<Result<String, String>>,
     },
     WriteThemeFile {
         client_id: ClientId,
         name: String,
         copy_from: Option<String>,
         colours: Vec<String>,
-        response_channel: crossbeam::channel::Sender<Result<String, String>>,
+        response_channel: crossbeam_channel::Sender<Result<String, String>>,
     },
     DeleteThemeFile {
         client_id: ClientId,
         name: String,
-        response_channel: crossbeam::channel::Sender<Result<String, String>>,
+        response_channel: crossbeam_channel::Sender<Result<String, String>>,
     },
     RebindKeys {
         client_id: ClientId,

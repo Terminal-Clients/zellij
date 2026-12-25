@@ -28,7 +28,7 @@ pub struct TestRunner {
     layout: Option<LayoutInfo>,
     initial_panes: Option<Vec<CommandOrPlugin>>,
     env: std::collections::HashMap<String, String>,
-    stdout_tap: Option<crossbeam::channel::Sender<Vec<u8>>>,
+    stdout_tap: Option<crossbeam_channel::Sender<Vec<u8>>>,
     skip_concurrency_slot: bool,
     host_terminal: Option<HostTerminal>,
     cli_options: Option<Options>,
@@ -98,7 +98,7 @@ impl TestRunner {
         self
     }
 
-    pub fn with_stdout_tap(mut self, sender: crossbeam::channel::Sender<Vec<u8>>) -> Self {
+    pub fn with_stdout_tap(mut self, sender: crossbeam_channel::Sender<Vec<u8>>) -> Self {
         self.stdout_tap = Some(sender);
         self
     }
@@ -530,7 +530,7 @@ pub struct TestClient {
 #[derive(Clone)]
 pub struct GuestResizer {
     size: Arc<Mutex<Size>>,
-    signal_tx: crossbeam::channel::Sender<SignalEvent>,
+    signal_tx: crossbeam_channel::Sender<SignalEvent>,
 }
 
 impl GuestResizer {
@@ -722,7 +722,7 @@ impl CliOutputHandle {
 
 pub struct CliCaller {
     pub pane_id: Option<u32>,
-    pub stdin: Option<crossbeam::channel::Receiver<Vec<u8>>>,
+    pub stdin: Option<crossbeam_channel::Receiver<Vec<u8>>>,
 }
 
 impl CliCaller {
@@ -732,12 +732,12 @@ impl CliCaller {
             stdin: None,
         }
     }
-    pub fn with_stdin(mut self, stdin: crossbeam::channel::Receiver<Vec<u8>>) -> Self {
+    pub fn with_stdin(mut self, stdin: crossbeam_channel::Receiver<Vec<u8>>) -> Self {
         self.stdin = Some(stdin);
         self
     }
     pub fn with_stdin_text(self, text: &str) -> Self {
-        let (sender, receiver) = crossbeam::channel::unbounded();
+        let (sender, receiver) = crossbeam_channel::unbounded();
         sender.send(text.as_bytes().to_vec()).unwrap();
         drop(sender);
         self.with_stdin(receiver)
@@ -772,7 +772,7 @@ impl TestSession {
         self.main_client.send_stdin(bytes);
     }
 
-    pub fn stdin_sender(&self) -> crossbeam::channel::Sender<Vec<u8>> {
+    pub fn stdin_sender(&self) -> crossbeam_channel::Sender<Vec<u8>> {
         self.main_client.fake_client_handle.stdin_tx.clone()
     }
 

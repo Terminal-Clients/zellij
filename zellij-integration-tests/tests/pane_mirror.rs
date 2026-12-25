@@ -1,6 +1,6 @@
 #![cfg(unix)]
 
-use crossbeam::channel::{unbounded, Receiver};
+use crossbeam_channel::{unbounded, Receiver};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use zellij_integration_tests::inbox::{press_esc, press_release_key};

@@ -14957,7 +14957,7 @@ mod nested_hint_reporting {
         }
 
         fn ask_as_plugin(&mut self, pane_id: PaneId) -> Receiver<NestedSessionKeybindsResponse> {
-            let (sender, receiver) = crossbeam::channel::bounded(1);
+            let (sender, receiver) = crossbeam_channel::bounded(1);
             self.screen
                 .get_nested_session_keybinds(pane_id, KeybindsReplyTo::Plugin(sender));
             receiver

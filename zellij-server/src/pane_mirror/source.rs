@@ -1,7 +1,7 @@
 use crate::screen::ScreenInstruction;
 use crate::thread_bus::ThreadSenders;
 use crate::SessionMetaData;
-use crossbeam::channel::{unbounded, Receiver, Sender};
+use crossbeam_channel::{unbounded, Receiver, Sender};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};

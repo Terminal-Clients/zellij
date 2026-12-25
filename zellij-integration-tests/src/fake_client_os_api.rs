@@ -64,8 +64,8 @@ fn server_message_name(msg: &ServerToClientMsg) -> String {
 pub struct FakeClientOsApi {
     client_screen: ClientScreen,
     size: Arc<Mutex<Size>>,
-    stdin_rx: crossbeam::channel::Receiver<Vec<u8>>,
-    signal_rx: crossbeam::channel::Receiver<SignalEvent>,
+    stdin_rx: crossbeam_channel::Receiver<Vec<u8>>,
+    signal_rx: crossbeam_channel::Receiver<SignalEvent>,
     send_instructions_to_server: Arc<Mutex<Option<IpcSenderWithContext<ClientToServerMsg>>>>,
     receive_instructions_from_server: Arc<Mutex<Option<IpcReceiverWithContext<ServerToClientMsg>>>>,
     session_name: Arc<Mutex<Option<String>>>,
@@ -73,11 +73,11 @@ pub struct FakeClientOsApi {
     env: Arc<Mutex<HashMap<String, String>>>,
     received_server_messages: Arc<Mutex<Vec<String>>>,
     received_terminal_settings: Arc<Mutex<Vec<TerminalSettings>>>,
-    piped_stdin: Arc<Mutex<Option<crossbeam::channel::Receiver<Vec<u8>>>>>,
+    piped_stdin: Arc<Mutex<Option<crossbeam_channel::Receiver<Vec<u8>>>>>,
 }
 
 pub struct ChannelReader {
-    receiver: crossbeam::channel::Receiver<Vec<u8>>,
+    receiver: crossbeam_channel::Receiver<Vec<u8>>,
     pending: Vec<u8>,
 }
 
@@ -124,8 +124,8 @@ impl std::fmt::Debug for FakeClientOsApi {
 pub struct FakeClientHandle {
     pub client_screen: ClientScreen,
     pub size: Arc<Mutex<Size>>,
-    pub stdin_tx: crossbeam::channel::Sender<Vec<u8>>,
-    pub signal_tx: crossbeam::channel::Sender<SignalEvent>,
+    pub stdin_tx: crossbeam_channel::Sender<Vec<u8>>,
+    pub signal_tx: crossbeam_channel::Sender<SignalEvent>,
     pub received_server_messages: Arc<Mutex<Vec<String>>>,
     pub received_terminal_settings: Arc<Mutex<Vec<TerminalSettings>>>,
     pub server_sender: Arc<Mutex<Option<IpcSenderWithContext<ClientToServerMsg>>>>,
@@ -168,8 +168,8 @@ impl FakeClientOsApi {
     ) -> (Self, FakeClientHandle) {
         let size = Arc::new(Mutex::new(initial_size));
         let client_screen = ClientScreen::new(size.clone());
-        let (stdin_tx, stdin_rx) = crossbeam::channel::unbounded();
-        let (signal_tx, signal_rx) = crossbeam::channel::unbounded();
+        let (stdin_tx, stdin_rx) = crossbeam_channel::unbounded();
+        let (signal_tx, signal_rx) = crossbeam_channel::unbounded();
         let received_server_messages = Arc::new(Mutex::new(Vec::new()));
         let received_terminal_settings = Arc::new(Mutex::new(Vec::new()));
         let server_sender = Arc::new(Mutex::new(None));
@@ -200,7 +200,7 @@ impl FakeClientOsApi {
         (fake_client_os_api, fake_client_handle)
     }
 
-    pub fn with_piped_stdin(self, receiver: crossbeam::channel::Receiver<Vec<u8>>) -> Self {
+    pub fn with_piped_stdin(self, receiver: crossbeam_channel::Receiver<Vec<u8>>) -> Self {
         *self.piped_stdin.lock().unwrap() = Some(receiver);
         self
     }

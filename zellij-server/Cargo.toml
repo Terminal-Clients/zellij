@@ -17,7 +17,7 @@ base64 = { version = "0.22", default-features = false, features = ["std"] }
 byteorder = { version = "1.4.3", default-features = false, features = ["std"] }
 bytes = { version = "1.11.1", default-features = false, features = ["std"] }
 jiff = { workspace = true }
-crossbeam = { version = "0.8", default-features = false, features = ["crossbeam-channel", "std"] }
+crossbeam-channel = { workspace = true }
 flate2 = { version = "1.1.9", default-features = false, features = ["rust_backend"] }
 highway = { version = "=1.2.0", default-features = false, features = ["std"] }
 interprocess = { workspace = true }

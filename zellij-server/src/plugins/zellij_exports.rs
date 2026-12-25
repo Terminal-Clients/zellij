@@ -410,7 +410,7 @@ fn open_plugin_popup(
 fn run_context_menu_item(env: &PluginEnv, index: usize) {
     let client_id = acting_client(env);
     let plugin_id = env.plugin_id;
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     if env
         .senders
         .send_to_screen(ScreenInstruction::GetContextMenuItemActions {
@@ -2023,7 +2023,7 @@ fn open_editor_pane_in_new_tab(
 }
 
 fn get_focused_pane_info(env: &PluginEnv) {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     let err_context = || {
@@ -2035,7 +2035,7 @@ fn get_focused_pane_info(env: &PluginEnv) {
     };
 
     // Create oneshot channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Send request to screen thread
     env.senders
@@ -3585,7 +3585,7 @@ fn reconfigure(env: &PluginEnv, new_config: String, write_config_to_disk: bool) 
 
 fn read_config(env: &PluginEnv) {
     let client_id = acting_client(env);
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let snapshot = match env.senders.send_to_server(ServerInstruction::ReadConfig {
         client_id,
         response_channel: response_sender,
@@ -3610,7 +3610,7 @@ fn read_config(env: &PluginEnv) {
 fn save_keybinds_as_preset(env: &PluginEnv, new_name: String) {
     use zellij_utils::plugin_api::plugin_command::copy_keybind_preset_response::Result as CopyResult;
     let client_id = acting_client(env);
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let result = match env
         .senders
         .send_to_server(ServerInstruction::SaveKeybindsAsPreset {
@@ -3642,7 +3642,7 @@ fn write_theme_file(
 ) {
     use zellij_utils::plugin_api::plugin_command::write_theme_file_response::Result as WriteResult;
     let client_id = acting_client(env);
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let result = match env
         .senders
         .send_to_server(ServerInstruction::WriteThemeFile {
@@ -3671,7 +3671,7 @@ fn write_theme_file(
 fn delete_theme_file(env: &PluginEnv, name: String) {
     use zellij_utils::plugin_api::plugin_command::write_theme_file_response::Result as WriteResult;
     let client_id = acting_client(env);
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let result = match env
         .senders
         .send_to_server(ServerInstruction::DeleteThemeFile {
@@ -3703,7 +3703,7 @@ fn delete_theme_file(env: &PluginEnv, name: String) {
 fn copy_keybind_preset(env: &PluginEnv, preset: String, new_name: String) {
     use zellij_utils::plugin_api::plugin_command::copy_keybind_preset_response::Result as CopyResult;
     let client_id = acting_client(env);
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     let result = match env
         .senders
         .send_to_server(ServerInstruction::CopyKeybindPreset {
@@ -4287,8 +4287,8 @@ fn focus_host_session(env: &PluginEnv) {
 }
 
 fn get_nested_session_keybinds(env: &PluginEnv, pane_id: PaneId) {
-    use crossbeam::channel::RecvTimeoutError;
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    use crossbeam_channel::RecvTimeoutError;
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
     env.senders
         .send_to_screen(ScreenInstruction::GetNestedSessionKeybinds {
             pane_id,
@@ -4715,7 +4715,7 @@ fn dump_session_layout(env: &PluginEnv, tab_index: Option<usize>) {
     use crate::plugins::DumpSessionLayoutResponse;
 
     // Create oneshot channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Send request to screen thread
     let send_result = env
@@ -4906,7 +4906,7 @@ fn clear_pane_highlights(env: &PluginEnv, pane_id: zellij_utils::data::PaneId) {
 fn current_session_last_saved_time(env: &PluginEnv) {
     use zellij_utils::plugin_api::plugin_command::ProtobufCurrentSessionLastSavedTimeResponse;
 
-    let (response_tx, response_rx) = crossbeam::channel::bounded(1);
+    let (response_tx, response_rx) = crossbeam_channel::bounded(1);
     let send_result = env
         .senders
         .send_to_plugin(PluginInstruction::GetLastSessionSaveTime {
@@ -4935,7 +4935,7 @@ fn current_session_last_saved_time(env: &PluginEnv) {
 }
 
 fn get_pane_info(env: &PluginEnv, pane_id: zellij_utils::data::PaneId) {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     let err_context = || {
@@ -4947,7 +4947,7 @@ fn get_pane_info(env: &PluginEnv, pane_id: zellij_utils::data::PaneId) {
     };
 
     // Create channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Convert from plugin PaneId to server PaneId
     let server_pane_id: PaneId = pane_id.into();
@@ -5013,7 +5013,7 @@ fn get_pane_info(env: &PluginEnv, pane_id: zellij_utils::data::PaneId) {
 }
 
 fn get_tab_info(env: &PluginEnv, tab_id: usize) {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     let err_context = || {
@@ -5025,7 +5025,7 @@ fn get_tab_info(env: &PluginEnv, tab_id: usize) {
     };
 
     // Create channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Send request to screen thread
     env.senders
@@ -5335,7 +5335,7 @@ fn edit_scrollback_for_pane_with_id(env: &PluginEnv, pane_id: PaneId) {
 }
 
 fn get_pane_scrollback(env: &PluginEnv, pane_id: PaneId, get_full_scrollback: bool) {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     let err_context = || {
@@ -5347,7 +5347,7 @@ fn get_pane_scrollback(env: &PluginEnv, pane_id: PaneId, get_full_scrollback: bo
     };
 
     // Create oneshot channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Send request to screen thread
     env.senders
@@ -5456,7 +5456,7 @@ fn send_sigkill_to_pane_id(env: &PluginEnv, pane_id: PaneId) {
 }
 
 fn get_pane_pid(env: &PluginEnv, pane_id: PaneId) {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     let err_context = || {
@@ -5468,7 +5468,7 @@ fn get_pane_pid(env: &PluginEnv, pane_id: PaneId) {
     };
 
     // Create oneshot channel for response
-    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let (response_sender, response_receiver) = crossbeam_channel::bounded(1);
 
     // Send request directly to PTY thread
     env.senders
@@ -5512,7 +5512,7 @@ fn get_pane_pid(env: &PluginEnv, pane_id: PaneId) {
 }
 
 fn get_pane_running_command(env: &PluginEnv, pane_id: PaneId) {
-    let (sender, receiver) = crossbeam::channel::bounded(1);
+    let (sender, receiver) = crossbeam_channel::bounded(1);
 
     send_get_pane_running_command_request(env, pane_id, sender);
     let response = await_pane_running_command_response(env, pane_id, receiver);
@@ -5561,7 +5561,7 @@ fn get_session_list(env: &PluginEnv) {
 fn send_get_pane_running_command_request(
     env: &PluginEnv,
     pane_id: PaneId,
-    sender: crossbeam::channel::Sender<GetPaneRunningCommandResponse>,
+    sender: crossbeam_channel::Sender<GetPaneRunningCommandResponse>,
 ) {
     env.senders
         .send_to_pty(PtyInstruction::GetPaneRunningCommand {
@@ -5575,9 +5575,9 @@ fn send_get_pane_running_command_request(
 fn await_pane_running_command_response(
     env: &PluginEnv,
     pane_id: PaneId,
-    receiver: crossbeam::channel::Receiver<GetPaneRunningCommandResponse>,
+    receiver: crossbeam_channel::Receiver<GetPaneRunningCommandResponse>,
 ) -> GetPaneRunningCommandResponse {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     match receiver.recv_timeout(Duration::from_millis(100)) {
@@ -5619,7 +5619,7 @@ fn write_pane_running_command_response(
 }
 
 fn get_pane_cwd(env: &PluginEnv, pane_id: PaneId) {
-    let (sender, receiver) = crossbeam::channel::bounded(1);
+    let (sender, receiver) = crossbeam_channel::bounded(1);
 
     send_get_pane_cwd_request(env, pane_id, sender);
     let response = await_pane_cwd_response(env, pane_id, receiver);
@@ -5629,7 +5629,7 @@ fn get_pane_cwd(env: &PluginEnv, pane_id: PaneId) {
 fn send_get_pane_cwd_request(
     env: &PluginEnv,
     pane_id: PaneId,
-    sender: crossbeam::channel::Sender<GetPaneCwdResponse>,
+    sender: crossbeam_channel::Sender<GetPaneCwdResponse>,
 ) {
     env.senders
         .send_to_pty(PtyInstruction::GetPaneCwd {
@@ -5643,9 +5643,9 @@ fn send_get_pane_cwd_request(
 fn await_pane_cwd_response(
     env: &PluginEnv,
     pane_id: PaneId,
-    receiver: crossbeam::channel::Receiver<GetPaneCwdResponse>,
+    receiver: crossbeam_channel::Receiver<GetPaneCwdResponse>,
 ) -> GetPaneCwdResponse {
-    use crossbeam::channel::RecvTimeoutError;
+    use crossbeam_channel::RecvTimeoutError;
     use std::time::Duration;
 
     match receiver.recv_timeout(Duration::from_millis(100)) {

@@ -16,7 +16,7 @@ anyhow = { workspace = true }
 base64 = { version = "0.22", default-features = false, features = ["std"] }
 async-trait = { workspace = true }
 clap = { workspace = true }
-crossbeam = { version = "0.8", default-features = false, features = ["crossbeam-channel", "std"] }
+crossbeam-channel = { workspace = true }
 interprocess = { workspace = true }
 insta = "1.48"
 log = { workspace = true }
