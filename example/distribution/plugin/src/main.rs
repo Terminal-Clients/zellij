@@ -49,14 +49,14 @@ impl ZellijPlugin for State {
         };
 
         line(
-            Text::new("Example Distribution plugin").color_range(2, ..),
+            Text::from("Example Distribution plugin").color_range(2, ..),
             &mut row,
         );
         row += 1;
 
-        line(Text::new("bundled as: zellij:example-plugin"), &mut row);
+        line(Text::from("bundled as: zellij:example-plugin"), &mut row);
         line(
-            Text::new(format!(
+            Text::from(format!(
                 "permission prompts: {}",
                 self.permission_prompts_seen
             ))
@@ -69,21 +69,21 @@ impl ZellijPlugin for State {
         row += 1;
 
         if self.updates_received == 0 {
-            line(Text::new("waiting for SessionUpdate..."), &mut row);
+            line(Text::from("waiting for SessionUpdate..."), &mut row);
         } else {
             line(
-                Text::new(format!("session: {}", self.session_name)),
+                Text::from(format!("session: {}", self.session_name)),
                 &mut row,
             );
             line(
-                Text::new(format!(
+                Text::from(format!(
                     "clients: {}  tabs: {}  panes: {}",
                     self.connected_clients, self.tabs, self.panes
                 )),
                 &mut row,
             );
             line(
-                Text::new(format!("SessionUpdate events: {}", self.updates_received)),
+                Text::from(format!("SessionUpdate events: {}", self.updates_received)),
                 &mut row,
             );
         }
@@ -97,7 +97,7 @@ impl ZellijPlugin for State {
             "prompted, because the distribution",
             "bundles it into the executable.",
         ] {
-            line(Text::new(note), &mut row);
+            line(Text::from(note), &mut row);
         }
     }
 }
