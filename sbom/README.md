@@ -5,7 +5,7 @@
 | Файл | Содержимое |
 |---|---|
 | `sbom/cyclonedx-zellij-9b263ab.json` | CycloneDX 1.6 JSON, 654 компонента, 654 узла зависимостей |
-| `sbom/direct-dependencies.md` | Прямые объявления из `Cargo.toml` (воркспейс + члены + `example/distribution`): 259 runtime, 245 всего (runtime/dev/build) |
+| `sbom/direct-dependencies.md` | Прямые объявления из `Cargo.toml` (воркспейс + члены + `example/distribution`): 259 runtime, 294 всего (runtime/dev/build) |
 | `sbom/generate.py` | Воспроизводимый генератор SBOM из `cargo metadata --locked` |
 
 Старый манифест `sbom/cyclonedx-zellij-22d567f.json` удалён: он был собран до устранения уязвимостей и содержал 22 находки из повторного SCA-отчёта от 24.12.26.
