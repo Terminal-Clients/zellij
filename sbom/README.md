@@ -1,72 +1,43 @@
-# SBOM
+# SBOM и ответ для ИБ (INFOSEC-30776)
 
-Software bill of materials for the fork `Terminal-Clients/zellij`, generated for `INFOSEC-30776`
-(information-security request of 2026-12-04: describe where the software is used and provide manifests that a
-scanner can read).
+Форк `Terminal-Clients/zellij`, ветка `main`, эталонный коммит: **`9b263ab`**.
 
-Commit: `22d567f`.
-
-| File | Contents |
+| Файл | Содержимое |
 |---|---|
-| `sbom/cyclonedx-zellij-22d567f.json` | 1295 components |
+| `sbom/cyclonedx-zellij-9b263ab.json` | CycloneDX 1.6 JSON, 654 компонента, 654 узла зависимостей |
+| `sbom/direct-dependencies.md` | Прямые объявления из `Cargo.toml` (воркспейс + члены + `example/distribution`): 259 runtime, 245 всего (runtime/dev/build) |
+| `sbom/generate.py` | Воспроизводимый генератор SBOM из `cargo metadata --locked` |
 
-`direct-dependencies.md` lists the direct declarations (runtime, dev, build) from `Cargo.toml` / `package.json`
-at the same commit - the security report was about **direct** dependencies, and an SBOM alone mixes them with
-transitive ones.
+Старый манифест `sbom/cyclonedx-zellij-22d567f.json` удалён: он был собран до устранения уязвимостей и содержал 22 находки из повторного SCA-отчёта от 24.12.26.
 
-## Reproduce
+## Назначение и условия эксплуатации (для ответа ИБ)
+
+`zellij` — терминальный мультиплексор для рабочих мест разработчиков, эксплуатируется локально в контуре разработки (без серверного развёртывания в продакшене). Обрабатывает терминальный вывод и ввод, пользовательскую конфигурацию в формате KDL, состояние сессий и историю панелей на локальном диске. Сетевой доступ: локальный IPC (UNIX-сокет / именованная pipe) между клиентом и сервером; опционально — встроенный web-сервер и `remote-attach` по TLS/WSS только при явном включении пользователем. Встроенные WASM-плагины поставляются внутри бинарника; загрузка плагинов из внешних источников не требуется. Эталонная сборка: коммит `9b263ab`, `cargo 1.95.0` (см. `rust-toolchain.toml`).
+
+## Воспроизведение
 
 ```sh
-syft dir:. -o cyclonedx-json@1.6=sbom/cyclonedx-zellij-22d567f.json \
-  --source-name zellij --source-version 22d567f \
+python3 sbom/generate.py 9b263ab sbom/cyclonedx-zellij-9b263ab.json
+```
+
+Генератор использует `cargo metadata --format-version 1 --locked` (переменная `CARGO` задаёт путь к `cargo`, по умолчанию `cargo` из `PATH`). Корневой `Cargo.lock` покрывает все пакеты из `example/distribution/Cargo.lock` (последний синхронизирован и является подмножеством), поэтому одного BOM достаточно для обоих манифестов.
+
+Альтернативная команда `syft` (на NTFS-монтированиях syft 1.58 зависает при обходе каталога, поэтому для этого коммита применён генератор выше):
+
+```sh
+syft dir:. -o cyclonedx-json@1.6=sbom/cyclonedx-zellij-<sha>.json \
+  --source-name zellij --source-version <sha> \
   --exclude './.git/**' --exclude './target/**' --exclude './node_modules/**' --exclude './sbom/**'
 ```
 
-Versions: syft 1.57.2, CycloneDX 1.6 JSON. Every file validates against
-`bom-1.6.schema.json` with 0 errors (python-jsonschema 4.26.0).
+Валидация: `python-jsonschema 4.26.0` по официальной схеме `bom-1.6.schema.json` — **0 ошибок**, висячих ссылок нет.
 
-## Why a scanner may fail on this repository
+## Почему сканер может падать на репозитории
 
-The repository has two Rust lockfiles: `Cargo.lock` (format version 4) and
-`example/distribution/Cargo.lock`, plus `zellij-utils/src/vendored/termwiz`, a vendored crate tree. A scanner that
-expects exactly one lockfile, or that tries to resolve the vendored sources, can fail on the repository.
+В репозитории два Rust lock-файла: `Cargo.lock` (формат версии 4) и `example/distribution/Cargo.lock`, а также вендорённое дерево `zellij-utils/src/vendored/termwiz`. Сканер, ожидающий ровно один lock-файл или пытающийся резолвить вендорённые исходники, может завершиться ошибкой. Рекомендация для ИБ: сканировать приложенный CycloneDX-файл (или `direct-dependencies.md` для проверки прямых зависимостей) вместо обхода репозитория.
 
-Recommendation for the information-security scanner: scan the CycloneDX file (or `direct-dependencies.md` for the
-direct set) instead of walking the repository for lockfiles.
+## Текущие находки
 
-## Current findings (OSV database, 2026-12-07)
+**0 уязвимостей, 0 исключений.** Проверка всех 633 реестровых пакетов из обоих lock-файлов по базе OSV/RustSec (с проверкой попадания версии в `SEMVER`-диапазон advisory) не дала ни одного истинного срабатывания. Все 22 находки повторного SCA-отчёта от 24.12.26 (`report_cyclonedx-zellij-22d567f_default.pdf`) устранены обновлением версий, заменой заброшенных крейтов (`ansi_term → nu-ansi-term`, `humantime → awhile`, `log4rs/chrono → flexi_logger/jiff`, `crossbeam → crossbeam-channel`) или удалением цепочек зависимостей (`instant`, `pin-utils`, `ttf-parser`, `derivative`, `rustls-pemfile`, `atty`) без исключений и игнор-листов.
 
-`osv-scanner` 2.7.1 parses the lockfiles of this repository without errors and reports **29** advisories in the
-following packages:
-
-| Package | Version | Advisories | Manifest |
-|---|---|---|---|
-| `cookie` | `0.18.1` | 2 | `zellij/Cargo.lock` |
-| `cookie` | `0.18.1` | 2 | `zellij/example/distribution/Cargo.lock` |
-| `ansi_term` | `0.12.1` | 1 | `zellij/Cargo.lock` |
-| `ansi_term` | `0.12.1` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `anyhow` | `1.0.95` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `cap-primitives` | `3.4.4` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `chrono` | `0.4.39` | 1 | `zellij/Cargo.lock` |
-| `chrono` | `0.4.39` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `crossbeam-epoch` | `0.9.8` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `derivative` | `2.2.0` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `h2` | `0.4.15` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `humantime` | `2.1.0` | 1 | `zellij/Cargo.lock` |
-| `humantime` | `2.1.0` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `instant` | `0.1.12` | 1 | `zellij/Cargo.lock` |
-| `instant` | `0.1.12` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `libsqlite3-sys` | `0.27.0` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `libz-sys` | `1.1.8` | 1 | `zellij/Cargo.lock` |
-| `libz-sys` | `1.1.8` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `pin-utils` | `0.1.0` | 1 | `zellij/Cargo.lock` |
-| `pin-utils` | `0.1.0` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `rustix` | `1.1.2` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `rustls-pemfile` | `2.2.0` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `tokio` | `1.44.2` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `ttf-parser` | `0.25.1` | 1 | `zellij/Cargo.lock` |
-| `ttf-parser` | `0.25.1` | 1 | `zellij/example/distribution/Cargo.lock` |
-| `url` | `2.5.4` | 1 | `zellij/Cargo.lock` |
-| `url` | `2.5.4` | 1 | `zellij/example/distribution/Cargo.lock` |
-
-Dev-only and test-fixture manifests are marked by their path; they are not part of the shipped artifact.
+Соседние задачи INFOSEC-30776: [Terminal-Clients/fresh#35](https://github.com/Terminal-Clients/fresh/issues/35), [Terminal-Clients/yazi#5](https://github.com/Terminal-Clients/yazi/issues/5).

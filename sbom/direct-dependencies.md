@@ -4,9 +4,9 @@ Generated for issue `INFOSEC-30776` (information-security request of 2026-12-04:
 manifests for the fork). Transitive dependencies are not listed here - see the CycloneDX SBOM next to this
 file.
 
-- Commit: `22d567f`
-- Direct runtime dependencies: **258**
-- All direct declarations (runtime, dev, build): **293**
+- Commit: `9b263ab`
+- Direct runtime dependencies: **259**
+- All direct declarations (runtime, dev, build): **294**
 
 - Counts are declarations: one package can be declared by several workspace crates and is counted once per declaration.
 
@@ -14,10 +14,63 @@ file.
 
 | Package | Requirement | Kind | Declared in | Workspace |
 |---|---|---|---|---|
+| `rand` | `0.10.2` | runtime | `about` | yes |
+| `zellij-tile` | `*` | runtime | `about` |  |
+| `lazy_static` | `1.4.0` | runtime | `bars` | yes |
+| `nu-ansi-term` | `0.50.3` | runtime | `bars` | yes |
+| `rand` | `0.10.2` | runtime | `bars` | yes |
+| `serde` | `1.0` | runtime | `bars` | yes |
+| `serde_json` | `1.0` | runtime | `bars` | yes |
+| `thiserror` | `2.0.18` | runtime | `bars` | yes |
+| `unicode-width` | `0.2.2` | runtime | `bars` | yes |
+| `zellij-tile` | `*` | runtime | `bars` |  |
+| `zellij-tile-utils` | `*` | runtime | `bars` |  |
+| `insta` | `1.48` | dev | `bars` |  |
+| `regex` | `1.5.5` | dev | `bars` | yes |
+| `kdl` | `4.5.0` | runtime | `configuration` | yes |
+| `zellij-tile` | `*` | runtime | `configuration` |  |
+| `zellij-utils` | `0.46.0` | runtime | `configuration` | yes |
+| `zellij-tile` | `*` | runtime | `context-menu` |  |
+| `zellij-utils` | `0.46.0` | runtime | `context-menu` | yes |
+| `zellij` | `*` | runtime | `example-distribution` |  |
+| `zellij-tile` | `*` | runtime | `example-distribution-plugin` |  |
+| `serde` | `1.0` | runtime | `fixture-plugin-for-tests` | yes |
+| `zellij-tile` | `*` | runtime | `fixture-plugin-for-tests` |  |
+| `fuzzy-matcher` | `0.3.7` | runtime | `layout-manager` | yes |
+| `miette` | `7.6` | runtime | `layout-manager` | yes |
+| `strip-ansi-escapes` | `0.2.1` | runtime | `layout-manager` | yes |
+| `unicode-width` | `0.2.2` | runtime | `layout-manager` | yes |
+| `zellij-tile` | `*` | runtime | `layout-manager` |  |
+| `zellij-tile` | `*` | runtime | `multiple-select` |  |
+| `fuzzy-matcher` | `0.3.7` | runtime | `plugin-manager` | yes |
+| `uuid` | `1.4.1` | runtime | `plugin-manager` | yes |
+| `zellij-tile` | `*` | runtime | `plugin-manager` |  |
+| `regex` | `1.5.5` | runtime | `prompt` | yes |
+| `serde_json` | `1.0` | runtime | `prompt` | yes |
+| `zellij-tile` | `*` | runtime | `prompt` |  |
+| `zellij-utils` | `0.46.0` | runtime | `prompt` | yes |
+| `awhile` | `0.9.0` | runtime | `session-manager` | yes |
+| `fuzzy-matcher` | `0.3.7` | runtime | `session-manager` | yes |
+| `unicode-width` | `0.2.2` | runtime | `session-manager` | yes |
+| `uuid` | `1.4.1` | runtime | `session-manager` | yes |
+| `zellij-tile` | `*` | runtime | `session-manager` |  |
+| `url` | `2.2.2` | runtime | `share` | yes |
+| `zellij-tile` | `*` | runtime | `share` |  |
+| `fuzzy-matcher` | `0.3.7` | runtime | `strider` | yes |
+| `unicode-width` | `0.2.2` | runtime | `strider` | yes |
+| `zellij-tile` | `*` | runtime | `strider` |  |
+| `anyhow` | `1.0.70` | runtime | `xtask` | yes |
+| `prost-build` | `0.12.6` | runtime | `xtask` |  |
+| `serde_json` | `1.0` | runtime | `xtask` | yes |
+| `sha2` | `0.11` | runtime | `xtask` | yes |
+| `toml` | `1.1.2` | runtime | `xtask` |  |
+| `which` | `8` | runtime | `xtask` |  |
+| `xflags` | `0.3.2` | runtime | `xtask` |  |
+| `xshell` | `=0.2.2` | runtime | `xtask` |  |
 | `anyhow` | `1.0.70` | runtime | `zellij` | yes |
+| `awhile` | `0.9.0` | runtime | `zellij` | yes |
 | `clap` | `4.6` | runtime | `zellij` | yes |
 | `dialoguer` | `0.11` | runtime | `zellij` | yes |
-| `humantime` | `2.1.0` | runtime | `zellij` | yes |
 | `interprocess` | `2.2` | runtime | `zellij` | yes |
 | `isahc` | `1.7.2` | runtime | `zellij` | yes |
 | `log` | `0.4.17` | runtime | `zellij` | yes |
@@ -29,72 +82,19 @@ file.
 | `zellij-server` | `0.46.0` | runtime | `zellij` |  |
 | `zellij-terminal` | `0.46.0` | runtime | `zellij` |  |
 | `zellij-utils` | `0.46.0` | runtime | `zellij` | yes |
+| `embed-resource` | `3` | build | `zellij` |  |
 | `insta` | `1.48` | dev | `zellij` |  |
 | `rand` | `0.10.2` | dev | `zellij` | yes |
 | `regex` | `1.5.5` | dev | `zellij` | yes |
 | `ssh2` | `0.9.1` | dev | `zellij` |  |
 | `tempfile` | `3.2.0` | dev | `zellij` | yes |
-| `embed-resource` | `3` | build | `zellij` |  |
-| `rand` | `0.10.2` | runtime | `about` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `about` |  |
-| `ansi_term` | `0.12.1` | runtime | `bars` | yes |
-| `lazy_static` | `1.4.0` | runtime | `bars` | yes |
-| `rand` | `0.10.2` | runtime | `bars` | yes |
-| `serde` | `1.0` | runtime | `bars` | yes |
-| `serde_json` | `1.0` | runtime | `bars` | yes |
-| `thiserror` | `2.0.18` | runtime | `bars` | yes |
-| `unicode-width` | `0.2.2` | runtime | `bars` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `bars` |  |
-| `zellij-tile-utils` | `path:../../zellij-tile-utils` | runtime | `bars` |  |
-| `insta` | `1.48` | dev | `bars` |  |
-| `regex` | `1.5.5` | dev | `bars` | yes |
-| `kdl` | `4.5.0` | runtime | `configuration` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `configuration` |  |
-| `zellij-utils` | `0.46.0` | runtime | `configuration` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `context-menu` |  |
-| `zellij-utils` | `0.46.0` | runtime | `context-menu` | yes |
-| `serde` | `1.0` | runtime | `fixture-plugin-for-tests` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `fixture-plugin-for-tests` |  |
-| `fuzzy-matcher` | `0.3.7` | runtime | `layout-manager` | yes |
-| `miette` | `7.6` | runtime | `layout-manager` | yes |
-| `strip-ansi-escapes` | `0.2.1` | runtime | `layout-manager` | yes |
-| `unicode-width` | `0.2.2` | runtime | `layout-manager` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `layout-manager` |  |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `multiple-select` |  |
-| `fuzzy-matcher` | `0.3.7` | runtime | `plugin-manager` | yes |
-| `uuid` | `1.4.1` | runtime | `plugin-manager` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `plugin-manager` |  |
-| `regex` | `1.5.5` | runtime | `prompt` | yes |
-| `serde_json` | `1.0` | runtime | `prompt` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `prompt` |  |
-| `zellij-utils` | `0.46.0` | runtime | `prompt` | yes |
-| `fuzzy-matcher` | `0.3.7` | runtime | `session-manager` | yes |
-| `humantime` | `2.1.0` | runtime | `session-manager` | yes |
-| `unicode-width` | `0.2.2` | runtime | `session-manager` | yes |
-| `uuid` | `1.4.1` | runtime | `session-manager` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `session-manager` |  |
-| `url` | `2.2.2` | runtime | `share` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `share` |  |
-| `fuzzy-matcher` | `0.3.7` | runtime | `strider` | yes |
-| `unicode-width` | `0.2.2` | runtime | `strider` | yes |
-| `zellij-tile` | `path:../../zellij-tile` | runtime | `strider` |  |
-| `zellij` | `path:../..` | runtime | `example-distribution` |  |
-| `zellij-tile` | `path:../../../zellij-tile` | runtime | `example-distribution-plugin` |  |
-| `anyhow` | `1.0.70` | runtime | `xtask` | yes |
-| `prost-build` | `0.12.6` | runtime | `xtask` |  |
-| `serde_json` | `1.0` | runtime | `xtask` | yes |
-| `sha2` | `0.11` | runtime | `xtask` | yes |
-| `toml` | `1.1.2` | runtime | `xtask` |  |
-| `which` | `8` | runtime | `xtask` |  |
-| `xflags` | `0.3.2` | runtime | `xtask` |  |
-| `xshell` | `= 0.2.2` | runtime | `xtask` |  |
 | `anyhow` | `1.0.70` | runtime | `zellij-client` | yes |
 | `async-trait` | `0.1` | runtime | `zellij-client` | yes |
 | `axum` | `0.8.4` | runtime | `zellij-client` |  |
 | `axum-extra` | `0.12` | runtime | `zellij-client` |  |
 | `axum-server` | `0.8` | runtime | `zellij-client` |  |
 | `crossterm` | `0.29` | runtime | `zellij-client` | yes |
-| `daemonize` | `0.1` | runtime | `zellij-client` | yes |
+| `daemonix` | `0.1` | runtime | `zellij-client` | yes |
 | `dialoguer` | `0.11` | runtime | `zellij-client` | yes |
 | `futures` | `0.3.30` | runtime | `zellij-client` |  |
 | `futures-util` | `0.3.2` | runtime | `zellij-client` |  |
@@ -126,7 +126,7 @@ file.
 | `clap` | `4.6` | dev | `zellij-client` | yes |
 | `insta` | `1.48` | dev | `zellij-client` |  |
 | `rcgen` | `0.14` | dev | `zellij-client` |  |
-| `serde_json` | `1.0` | dev | `zellij-client` |  |
+| `serde_json` | `1.0` | dev | `zellij-client` | yes |
 | `serial_test` | `3.5` | dev | `zellij-client` |  |
 | `tempfile` | `3` | dev | `zellij-client` |  |
 | `tokio` | `1.40` | dev | `zellij-client` | yes |
@@ -134,7 +134,7 @@ file.
 | `async-trait` | `0.1` | runtime | `zellij-integration-tests` | yes |
 | `base64` | `0.22` | runtime | `zellij-integration-tests` |  |
 | `clap` | `4.6` | runtime | `zellij-integration-tests` | yes |
-| `crossbeam` | `0.8` | runtime | `zellij-integration-tests` |  |
+| `crossbeam-channel` | `0.5.16` | runtime | `zellij-integration-tests` | yes |
 | `insta` | `1.48` | runtime | `zellij-integration-tests` |  |
 | `interprocess` | `2.2` | runtime | `zellij-integration-tests` | yes |
 | `log` | `0.4.17` | runtime | `zellij-integration-tests` | yes |
@@ -154,21 +154,20 @@ file.
 | `zellij-client` | `0.46.0` | dev | `zellij-integration-tests` |  |
 | `zellij-server` | `0.46.0` | dev | `zellij-integration-tests` |  |
 | `zellij-terminal` | `0.46.0` | dev | `zellij-integration-tests` |  |
-| `ansi_term` | `0.12.1` | runtime | `zellij-server` | yes |
 | `anyhow` | `1.0.70` | runtime | `zellij-server` | yes |
 | `arrayvec` | `0.7.2` | runtime | `zellij-server` |  |
 | `async-trait` | `0.1.50` | runtime | `zellij-server` |  |
 | `base64` | `0.22` | runtime | `zellij-server` |  |
 | `byteorder` | `1.4.3` | runtime | `zellij-server` |  |
 | `bytes` | `1.11.1` | runtime | `zellij-server` |  |
-| `chrono` | `0.4.19` | runtime | `zellij-server` | yes |
 | `close_fds` | `0.3.2` | runtime | `zellij-server` |  |
-| `crossbeam` | `0.8` | runtime | `zellij-server` |  |
-| `daemonize` | `0.1` | runtime | `zellij-server` | yes |
+| `crossbeam-channel` | `0.5.16` | runtime | `zellij-server` | yes |
+| `daemonix` | `0.1` | runtime | `zellij-server` | yes |
 | `flate2` | `1.1.9` | runtime | `zellij-server` |  |
 | `highway` | `=1.2.0` | runtime | `zellij-server` |  |
 | `interprocess` | `2.2` | runtime | `zellij-server` | yes |
 | `isahc` | `1.7.2` | runtime | `zellij-server` | yes |
+| `jiff` | `1.1.1` | runtime | `zellij-server` | yes |
 | `kasuari` | `0.4.12` | runtime | `zellij-server` |  |
 | `kdl` | `4.5.0` | runtime | `zellij-server` | yes |
 | `lazy_static` | `1.4.0` | runtime | `zellij-server` | yes |
@@ -177,6 +176,7 @@ file.
 | `memchr` | `2.7` | runtime | `zellij-server` |  |
 | `nix` | `0.30` | runtime | `zellij-server` | yes |
 | `notify-debouncer-full` | `0.5` | runtime | `zellij-server` | yes |
+| `nu-ansi-term` | `0.50.3` | runtime | `zellij-server` | yes |
 | `num_cpus` | `1.16` | runtime | `zellij-server` | yes |
 | `once_cell` | `1.19` | runtime | `zellij-server` |  |
 | `png` | `0.17.16` | runtime | `zellij-server` |  |
@@ -199,22 +199,22 @@ file.
 | `windows-sys` | `0.59` | runtime | `zellij-server` | yes |
 | `zellij-utils` | `0.46.0` | runtime | `zellij-server` | yes |
 | `insta` | `1.48` | dev | `zellij-server` |  |
-| `tempfile` | `3.2.0` | dev | `zellij-server` |  |
+| `tempfile` | `3.2.0` | dev | `zellij-server` | yes |
 | `wasmi` | `1.1.0` | dev | `zellij-server` |  |
 | `anyhow` | `1.0.70` | runtime | `zellij-terminal` | yes |
 | `arboard` | `3.6` | runtime | `zellij-terminal` | yes |
+| `awhile` | `0.9.0` | runtime | `zellij-terminal` | yes |
 | `base64` | `0.22` | runtime | `zellij-terminal` |  |
 | `block2` | `0.6` | runtime | `zellij-terminal` |  |
-| `chrono` | `0.4.19` | runtime | `zellij-terminal` | yes |
 | `clap` | `4.6` | runtime | `zellij-terminal` | yes |
 | `dunce` | `1.0` | runtime | `zellij-terminal` |  |
-| `fontdb` | `0.23` | runtime | `zellij-terminal` |  |
+| `fontdb` | `0.24` | runtime | `zellij-terminal` |  |
 | `futures-util` | `0.3.2` | runtime | `zellij-terminal` |  |
 | `glow` | `0.17` | runtime | `zellij-terminal` | yes |
 | `glutin` | `0.32` | runtime | `zellij-terminal` | yes |
 | `glutin-winit` | `0.5` | runtime | `zellij-terminal` | yes |
-| `humantime` | `2.1.0` | runtime | `zellij-terminal` | yes |
 | `interprocess` | `2.2` | runtime | `zellij-terminal` | yes |
+| `jiff` | `1.1.1` | runtime | `zellij-terminal` | yes |
 | `kdl` | `4.5.0` | runtime | `zellij-terminal` | yes |
 | `libc` | `0.2` | runtime | `zellij-terminal` | yes |
 | `libloading` | `0.8` | runtime | `zellij-terminal` | yes |
@@ -246,7 +246,6 @@ file.
 | `khronos-egl` | `6.0` | dev | `zellij-terminal` | yes |
 | `tempfile` | `3.2.0` | dev | `zellij-terminal` | yes |
 | `zellij-server` | `0.46.0` | dev | `zellij-terminal` | yes |
-| `ansi_term` | `0.12.1` | runtime | `zellij-tile-utils` | yes |
 | `prost` | `0.12.6` | runtime | `zellij-tile` | yes |
 | `serde` | `1.0` | runtime | `zellij-tile` | yes |
 | `serde_json` | `1.0` | runtime | `zellij-tile` | yes |
@@ -254,7 +253,9 @@ file.
 | `strum_macros` | `0.28.0` | runtime | `zellij-tile` | yes |
 | `unicode-width` | `0.2.2` | runtime | `zellij-tile` | yes |
 | `zellij-utils` | `0.46.0` | runtime | `zellij-tile` | yes |
+| `nu-ansi-term` | `0.50.3` | runtime | `zellij-tile-utils` | yes |
 | `anyhow` | `1.0.70` | runtime | `zellij-utils` | yes |
+| `awhile` | `0.9.0` | runtime | `zellij-utils` | yes |
 | `backtrace` | `0.3.55` | runtime | `zellij-utils` |  |
 | `base64` | `0.22` | runtime | `zellij-utils` |  |
 | `bitflags` | `2.5.0` | runtime | `zellij-utils` |  |
@@ -262,12 +263,12 @@ file.
 | `clap_complete` | `4.6` | runtime | `zellij-utils` |  |
 | `colored` | `3.1` | runtime | `zellij-utils` |  |
 | `colorsys` | `0.6.5` | runtime | `zellij-utils` |  |
-| `crossbeam` | `0.8.1` | runtime | `zellij-utils` |  |
+| `crossbeam-channel` | `0.5.16` | runtime | `zellij-utils` | yes |
 | `crossterm` | `0.29` | runtime | `zellij-utils` | yes |
 | `curl-sys` | `0.4` | runtime | `zellij-utils` |  |
 | `directories` | `6.0` | runtime | `zellij-utils` |  |
 | `dunce` | `1.0` | runtime | `zellij-utils` |  |
-| `humantime` | `2.1.0` | runtime | `zellij-utils` | yes |
+| `flexi_logger` | `0.32.1` | runtime | `zellij-utils` | yes |
 | `include_dir` | `0.7.3` | runtime | `zellij-utils` |  |
 | `interprocess` | `2.2` | runtime | `zellij-utils` | yes |
 | `isahc` | `1.7.2` | runtime | `zellij-utils` | yes |
@@ -275,11 +276,11 @@ file.
 | `lazy_static` | `1.4.0` | runtime | `zellij-utils` | yes |
 | `libc` | `0.2` | runtime | `zellij-utils` | yes |
 | `log` | `0.4.17` | runtime | `zellij-utils` | yes |
-| `log4rs` | `1.4.0` | runtime | `zellij-utils` |  |
 | `miette` | `7.6` | runtime | `zellij-utils` | yes |
 | `names` | `0.14.0` | runtime | `zellij-utils` | yes |
 | `nix` | `0.30` | runtime | `zellij-utils` | yes |
 | `notify` | `8.2` | runtime | `zellij-utils` | yes |
+| `nu-ansi-term` | `0.50.3` | runtime | `zellij-utils` | yes |
 | `openssl-sys` | `0.9.93` | runtime | `zellij-utils` |  |
 | `percent-encoding` | `2.1.0` | runtime | `zellij-utils` |  |
 | `prost` | `0.12.6` | runtime | `zellij-utils` | yes |
