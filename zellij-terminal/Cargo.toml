@@ -14,7 +14,7 @@ zellij-utils = { workspace = true }
 anyhow = { workspace = true }
 interprocess = { workspace = true }
 arboard = { workspace = true }
-chrono = { workspace = true }
+jiff = { workspace = true }
 base64 = { version = "0.22", default-features = false, features = ["std"] }
 clap = { workspace = true }
 glow = { workspace = true }

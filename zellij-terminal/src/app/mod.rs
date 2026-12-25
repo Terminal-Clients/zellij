@@ -221,14 +221,12 @@ pub fn save_setting(
 }
 
 pub fn tomorrow() -> SystemTime {
-    use chrono::{Duration as ChronoDuration, Local, TimeZone};
-    let now = Local::now();
-    let midnight = (now.date_naive() + ChronoDuration::days(1))
-        .and_hms_opt(0, 0, 0)
-        .and_then(|naive| Local.from_local_datetime(&naive).earliest());
-    match midnight {
-        Some(at) => SystemTime::from(at),
-        None => SystemTime::now() + Duration::from_secs(12 * 3600),
+    use jiff::ZonedDateTime;
+    let fallback = || SystemTime::now() + Duration::from_secs(12 * 3600);
+    let now = ZonedDateTime::now();
+    match now.tomorrow().ok().and_then(|day| day.start_of_day().ok()) {
+        Some(midnight) => SystemTime::try_from(midnight.timestamp()).unwrap_or_else(|_| fallback()),
+        None => fallback(),
     }
 }
 

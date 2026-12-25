@@ -2,98 +2,81 @@
 
 use std::{
     fs,
-    io::{self, prelude::*},
+    io::{self, Write},
     path::{Path, PathBuf},
 };
 
-use log::LevelFilter;
-
-use log4rs::append::rolling_file::{
-    policy::compound::{
-        roll::fixed_window::FixedWindowRoller, trigger::size::SizeTrigger, CompoundPolicy,
-    },
-    RollingFileAppender,
-};
-use log4rs::config::{Appender, Config, Logger, Root};
-use log4rs::encode::pattern::PatternEncoder;
+use flexi_logger::{Cleanup, Criterion, DeferredNow, FileSpec, Logger, Naming};
+use log::{Level, Record};
 
 use crate::consts::{ZELLIJ_TMP_DIR, ZELLIJ_TMP_LOG_DIR, ZELLIJ_TMP_LOG_FILE};
 use crate::shared::set_permissions;
 
 const LOG_MAX_BYTES: u64 = 1024 * 1024 * 16; // 16 MiB per log
+const NEWLINE: &str = if cfg!(windows) { "\r\n" } else { "\n" };
+
+fn highlight_level(level: Level) -> String {
+    let color = match level {
+        Level::Error => ansi_term::Color::Red,
+        Level::Warn => ansi_term::Color::Yellow,
+        Level::Info => ansi_term::Color::Green,
+        Level::Debug => ansi_term::Color::Blue,
+        Level::Trace => ansi_term::Color::Purple,
+    };
+    color.paint(format!("{:<6}", level)).to_string()
+}
+
+fn format_log_line(
+    write: &mut dyn Write,
+    now: &mut DeferredNow,
+    record: &Record<'_>,
+) -> io::Result<()> {
+    let level = highlight_level(record.level());
+    if record.target() == "zellij_server::logging_pipe" || record.target() == "wasmtime_wasi" {
+        return write!(write, "{level} {} {NEWLINE}", record.args());
+    }
+    let module = record.module_path().unwrap_or(record.target());
+    let current_thread = std::thread::current();
+    let thread = current_thread.name().unwrap_or("");
+    write!(
+        write,
+        "{level} |{module:<25.25}| {} [{thread:<10.15}] {}:{}: {} {NEWLINE}",
+        now.format("%Y-%m-%d %H:%M:%S%.3f"),
+        record.file().unwrap_or("?"),
+        record.line().unwrap_or(0),
+        record.args(),
+    )
+}
 
 pub fn configure_logger() {
     atomic_create_dir(&*ZELLIJ_TMP_DIR).unwrap();
     atomic_create_dir(&*ZELLIJ_TMP_LOG_DIR).unwrap();
     atomic_create_file(&*ZELLIJ_TMP_LOG_FILE).unwrap();
 
-    let trigger = SizeTrigger::new(LOG_MAX_BYTES);
-    let roller = FixedWindowRoller::builder()
-        .build(
-            ZELLIJ_TMP_LOG_DIR
-                .join(format!("{}.log.old.{{}}", crate::distribution::name()))
-                .to_str()
-                .unwrap(),
-            1,
-        )
-        .unwrap();
+    let file_spec = FileSpec::default()
+        .directory(ZELLIJ_TMP_LOG_DIR.clone())
+        .basename(crate::distribution::name())
+        .suffix("log")
+        .suppress_timestamp();
 
-    // {n} means platform dependent newline
-    // module is padded to exactly 25 bytes and thread is padded to be between 10 and 15 bytes.
-    let file_pattern = "{highlight({level:<6})} |{module:<25.25}| {date(%Y-%m-%d %H:%M:%S.%3f)} [{thread:<10.15}] {file}:{line}: {message} {n}";
+    let handle = Logger::try_with_str(
+        "info, isahc=error, notify=error, wasmtime_wasi=warn, zellij_server::logging_pipe=trace",
+    )
+    .unwrap()
+    .log_to_file(file_spec)
+    .format(format_log_line)
+    .rotate(
+        Criterion::Size(LOG_MAX_BYTES),
+        Naming::Numbers,
+        Cleanup::KeepLogFiles(1),
+    )
+    .start()
+    .unwrap();
 
-    // default zellij appender, should be used across most of the codebase.
-    let log_file = RollingFileAppender::builder()
-        .encoder(Box::new(PatternEncoder::new(file_pattern)))
-        .build(
-            &*ZELLIJ_TMP_LOG_FILE,
-            Box::new(CompoundPolicy::new(
-                Box::new(trigger),
-                Box::new(roller.clone()),
-            )),
-        )
-        .unwrap();
-
-    // plugin appender. To be used in logging_pipe to forward stderr output from plugins. We do some formatting
-    // in logging_pipe to print plugin name as 'module' and plugin_id instead of thread.
-    let log_plugin = RollingFileAppender::builder()
-        .encoder(Box::new(PatternEncoder::new(
-            "{highlight({level:<6})} {message} {n}",
-        )))
-        .build(
-            &*ZELLIJ_TMP_LOG_FILE,
-            Box::new(CompoundPolicy::new(Box::new(trigger), Box::new(roller))),
-        )
-        .unwrap();
-
-    // Set the default logging level to "info" and log it to zellij.log file
-    // Decrease verbosity for `wasmtime_wasi` module because it has a lot of useless info logs
-    // For `zellij_server::logging_pipe`, we use custom format as we use logging macros to forward stderr output from plugins
-    let config = Config::builder()
-        .appender(Appender::builder().build("logFile", Box::new(log_file)))
-        .appender(Appender::builder().build("logPlugin", Box::new(log_plugin)))
-        // reduce the verbosity of isahc, otherwise it logs on every failed web request
-        .logger(
-            Logger::builder()
-                .appender("logFile")
-                .build("isahc", LevelFilter::Error),
-        )
-        .logger(Logger::builder().build("notify", LevelFilter::Error))
-        .logger(
-            Logger::builder()
-                .appender("logPlugin")
-                .build("wasmtime_wasi", LevelFilter::Warn),
-        )
-        .logger(
-            Logger::builder()
-                .appender("logPlugin")
-                .additive(false)
-                .build("zellij_server::logging_pipe", LevelFilter::Trace),
-        )
-        .build(Root::builder().appender("logFile").build(LevelFilter::Info))
-        .unwrap();
-
-    let _ = log4rs::init_config(config).unwrap();
+    // The handle owns the file writer and shuts it down on drop; keep it alive
+    // for the whole lifetime of the process (as log4rs's global logger did).
+    std::mem::forget(handle);
+    set_permissions(&*ZELLIJ_TMP_LOG_FILE, 0o600).unwrap();
 }
 
 pub fn atomic_create_file(file_name: &Path) -> io::Result<()> {
@@ -135,4 +118,40 @@ pub fn debug_to_file(message: &[u8], terminal_id: i32) -> io::Result<()> {
         .open(&path)?;
     set_permissions(&path, 0o600)?;
     file.write_all(message)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use log::Level;
+
+    fn formatted_line(target: &str) -> String {
+        let record = Record::builder()
+            .args(format_args!("hello from test"))
+            .level(Level::Info)
+            .target(target)
+            .module_path(Some("zellij_utils::logging"))
+            .file(Some("logging.rs"))
+            .line(Some(100))
+            .build();
+        let mut out = Vec::new();
+        format_log_line(&mut out, &mut DeferredNow::new(), &record).unwrap();
+        String::from_utf8(out).unwrap()
+    }
+
+    #[test]
+    fn formats_regular_and_plugin_log_lines() {
+        let regular = formatted_line("zellij_utils::logging");
+        assert!(regular.contains("INFO"), "{regular}");
+        assert!(regular.contains("|zellij_utils::logging    |"), "{regular}");
+        assert!(regular.contains('[') && regular.contains(']'), "{regular}");
+        let date = regular.split('|').nth(2).unwrap_or("").trim();
+        assert!(date.len() >= 10 && date.chars().next().unwrap_or(' ').is_ascii_digit(), "{regular}");
+        assert!(regular.contains("logging.rs:100: hello from test"), "{regular}");
+
+        let plugin = formatted_line("zellij_server::logging_pipe");
+        assert!(plugin.contains("INFO"), "{plugin}");
+        assert!(plugin.contains("hello from test"), "{plugin}");
+        assert!(!plugin.contains("logging.rs:100"), "{plugin}");
+    }
 }
